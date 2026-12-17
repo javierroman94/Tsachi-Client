@@ -11,7 +11,7 @@ public class NovaCanvasScreen extends Screen {
     private final Mouse mouse = new Mouse();
 
     public NovaCanvasScreen(Canvas canvas) {
-        super(new LiteralText("Nova Client"));
+        super(new LiteralText("TSÁCHI Client"));
         this.canvas = canvas;
     }
 

@@ -10,7 +10,7 @@ public class NovaCanvasScreen extends NovaScreenBase {
     private boolean backgroundDone;
 
     public NovaCanvasScreen(Canvas canvas) {
-        super(Text.literal("Nova Client"));
+        super(Text.literal("TSÁCHI Client"));
         this.canvas = canvas;
     }
 

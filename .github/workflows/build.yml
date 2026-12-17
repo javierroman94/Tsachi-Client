@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 12
       matrix: ${{ fromJson(needs.versiones.outputs.matriz) }}
     needs: versiones
     steps:
@@ -21,15 +22,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.0' }
       - name: Compilar para ${{ matrix.mc }}
-        run: >
-          gradle build --no-daemon
-          -Pminecraft_version=${{ matrix.mc }}
-          -Pyarn_mappings=${{ matrix.yarn }}
-          -Pfabric_version=${{ matrix.fabric }}
-          -Pjava_version=${{ matrix.java }}
-          -Pmc_range="~${{ matrix.mc }}"
-          -Pcompat=${{ matrix.compat }}
-          -Pfamily=${{ matrix.family }}
+        run: |
+          compilar() {
+            gradle build --no-daemon \
+              -Pminecraft_version=${{ matrix.mc }} \
+              -Pyarn_mappings=${{ matrix.yarn }} \
+              -Pfabric_version=${{ matrix.fabric }} \
+              -Pjava_version=${{ matrix.java }} \
+              -Pmc_range="~${{ matrix.mc }}" \
+              -Pcompat=${{ matrix.compat }} \
+              -Pfamily=${{ matrix.family }}
+          }
+          # Maven Central limita peticiones (429): esperar y repetir antes de dar error.
+          compilar || { sleep 60; compilar; } || { sleep 180; compilar; }
       - uses: actions/upload-artifact@v4
         with:
           name: nova-client-${{ matrix.mc }}
@@ -50,6 +55,7 @@ jobs:
     needs: versiones26
     strategy:
       fail-fast: false
+      max-parallel: 12
       matrix: ${{ fromJson(needs.versiones26.outputs.matriz) }}
     defaults:
       run:
@@ -61,11 +67,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.8.0' }
       - name: Compilar para ${{ matrix.mc }}
-        run: >
-          gradle build --no-daemon
-          -Pminecraft_version=${{ matrix.mc }}
-          -Pfabric_version=${{ matrix.fabric }}
-          -Pfamily=${{ matrix.family }}
+        run: |
+          compilar() {
+            gradle build --no-daemon \
+              -Pminecraft_version=${{ matrix.mc }} \
+              -Pfabric_version=${{ matrix.fabric }} \
+              -Pfamily=${{ matrix.family }}
+          }
+          # Maven Central limita peticiones (429): esperar y repetir antes de dar error.
+          compilar || { sleep 60; compilar; } || { sleep 180; compilar; }
       - uses: actions/upload-artifact@v4
         with:
           name: nova-client-${{ matrix.mc }}
@@ -77,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 12
       matrix:
         include:
           - { mc: '1.8.9', family: mc189, yarn: '1.8.9+build.604', api: '1.13.5+1.8.9' }
@@ -92,12 +103,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.0' }
       - name: Compilar para ${{ matrix.mc }}
-        run: >
-          gradle build --no-daemon
-          -Pfamily=${{ matrix.family }}
-          -Pminecraft_version=${{ matrix.mc }}
-          -Pyarn_mappings=${{ matrix.yarn }}
-          -Plegacy_api_version=${{ matrix.api }}
+        run: |
+          compilar() {
+            gradle build --no-daemon \
+              -Pfamily=${{ matrix.family }} \
+              -Pminecraft_version=${{ matrix.mc }} \
+              -Pyarn_mappings=${{ matrix.yarn }} \
+              -Plegacy_api_version=${{ matrix.api }}
+          }
+          # Maven Central limita peticiones (429): esperar y repetir antes de dar error.
+          compilar || { sleep 60; compilar; } || { sleep 180; compilar; }
       - uses: actions/upload-artifact@v4
         with:
           name: nova-client-${{ matrix.mc }}

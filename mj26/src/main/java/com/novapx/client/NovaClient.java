@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 /** Nova Client para Minecraft 26.x (nombres oficiales de Mojang, sin ofuscar). */
 public class NovaClient implements ClientModInitializer {
     public static final String ID = "nova_client";
-    public static final Logger LOG = LoggerFactory.getLogger("Nova Client");
+    public static final Logger LOG = LoggerFactory.getLogger("TSÁCHI Client");
     public static ModuleManager modules;
     public static KeyMapping menuKey;
     public static KeyMapping zoomKey;
@@ -51,6 +51,6 @@ public class NovaClient implements ClientModInitializer {
             if (client.player != null) modules.draw(client, g);
         });
         NovaTitle.init();
-        LOG.info("Nova Client cargado con {} módulos.", modules.all().size());
+        LOG.info("TSÁCHI Client cargado con {} módulos.", modules.all().size());
     }
 }

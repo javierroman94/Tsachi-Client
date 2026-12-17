@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "id": "nova_client",
   "version": "${version}",
-  "name": "Nova Client",
-  "description": "Cliente PvP de Nova PX: panel de mods, editor del HUD y módulos (FPS, CPS, teclas, armadura, pociones, ping, zoom…). Ligero y compatible con otros mods de Fabric.",
-  "authors": ["Nova PX"],
+  "name": "TSÁCHI Client",
+  "description": "Cliente PvP de TSÁCHI: panel de mods, editor del HUD y módulos (FPS, CPS, teclas, armadura, pociones, ping, zoom…). Ligero y compatible con otros mods de Fabric.",
+  "authors": ["TSÁCHI"],
   "contact": {
-    "homepage": "https://github.com/javierroman94/Nova-Client",
-    "sources": "https://github.com/javierroman94/Nova-Client",
-    "issues": "https://github.com/javierroman94/Nova-Client/issues"
+    "homepage": "https://github.com/javierroman94/Tsachi-Client",
+    "sources": "https://github.com/javierroman94/Tsachi-Client",
+    "issues": "https://github.com/javierroman94/Tsachi-Client/issues"
   },
   "license": "MIT",
   "icon": "assets/nova_client/icon.png",

@@ -12,14 +12,12 @@ import java.time.Instant;
 import java.util.Scanner;
 
 /**
- * Evento de Nova PX que anuncia el Nova PX Event Launcher (data/manifest.json de su repositorio): nombre, estado y hora
- * de inicio. Solo se usan los datos públicos; la dirección del servidor va cifrada y solo la usa el launcher, así que
- * Nova Client invita a entrar desde el launcher. Se pide en segundo plano; si no hay conexión, no se muestra nada.
+ * Evento anunciado por un manifest.json: nombre, estado y hora de inicio. Se pide en segundo plano; si no hay conexión
+ * o no hay dirección configurada, no se muestra nada.
  */
 public final class EventFeed {
-    // Se puede cambiar para probar: -Dnova.eventFeed=http://... (otro manifest.json con el mismo formato).
-    private static final String MANIFEST = System.getProperty("nova.eventFeed",
-            "https://raw.githubusercontent.com/javierroman94/Nova-PX-Event-Launcher/main/data/manifest.json");
+    // TSÁCHI aún no tiene servicio de eventos propio: sin dirección configurada no se consulta nada.
+    private static final String MANIFEST = System.getProperty("tsachi.eventFeed", "");
     private static final long REFRESH_MS = 5 * 60 * 1000L;
 
     /** Evento leído (inmutable). status: "soon", "active" o "ended" (la misma regla que el launcher). */
@@ -40,10 +38,11 @@ public final class EventFeed {
 
     /** El evento conocido (puede ser null). Pide uno nuevo en segundo plano si hace falta. */
     public static Event get() {
+        if (MANIFEST.isEmpty()) return null;
         long now = System.currentTimeMillis();
         if (!running && now - fetchedAt > REFRESH_MS) {
             running = true;
-            Thread t = new Thread(EventFeed::fetch, "Nova Client event feed");
+            Thread t = new Thread(EventFeed::fetch, "TSÁCHI Client event feed");
             t.setDaemon(true);
             t.start();
         }
@@ -60,7 +59,7 @@ public final class EventFeed {
             HttpURLConnection c = (HttpURLConnection) new URL(MANIFEST).openConnection();
             c.setConnectTimeout(4000);
             c.setReadTimeout(4000);
-            c.setRequestProperty("User-Agent", "Nova-Client");
+            c.setRequestProperty("User-Agent", "Tsachi-Client");
             if (c.getResponseCode() != 200) return;
             String body;
             try (InputStream in = c.getInputStream(); Scanner sc = new Scanner(in, StandardCharsets.UTF_8.name())) {

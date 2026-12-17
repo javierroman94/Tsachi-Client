@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 
 /** Cosas pequeñas que cambian entre versiones (familia «dc»). */
 public final class Env {
-    private static final Logger LOG = LoggerFactory.getLogger("Nova Client");
+    private static final Logger LOG = LoggerFactory.getLogger("TSÁCHI Client");
     private Env() {}
     public static void info(String m) { LOG.info(m); }
     public static void warn(String m) { LOG.warn(m); }

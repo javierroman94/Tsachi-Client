@@ -12,7 +12,7 @@ public class NovaCanvasScreen extends Screen {
     private final Mouse mouse = new Mouse();
 
     public NovaCanvasScreen(Canvas canvas) {
-        super(Component.literal("Nova Client"));
+        super(Component.literal("TSÁCHI Client"));
         this.canvas = canvas;
     }
 

@@ -14,8 +14,8 @@ import java.util.Scanner;
  * de GitHub. Si no hay conexión o algo falla, simplemente no avisa.
  */
 public final class UpdateCheck {
-    private static final String LATEST = "https://api.github.com/repos/javierroman94/Nova-Client/releases/latest";
-    public static final String RELEASES = "github.com/javierroman94/Nova-Client/releases";
+    private static final String LATEST = "https://api.github.com/repos/javierroman94/Tsachi-Client/releases/latest";
+    public static final String RELEASES = "github.com/javierroman94/Tsachi-Client/releases";
 
     private static volatile boolean started;
     private static volatile String latest; // etiqueta de la última release (por ejemplo «v0.7.0»), o null
@@ -26,7 +26,7 @@ public final class UpdateCheck {
     public static void start() {
         if (started) return;
         started = true;
-        Thread t = new Thread(UpdateCheck::run, "Nova Client update check");
+        Thread t = new Thread(UpdateCheck::run, "TSÁCHI Client update check");
         t.setDaemon(true);
         t.start();
     }
@@ -37,7 +37,7 @@ public final class UpdateCheck {
             c.setConnectTimeout(4000);
             c.setReadTimeout(4000);
             c.setRequestProperty("Accept", "application/vnd.github+json");
-            c.setRequestProperty("User-Agent", "Nova-Client");
+            c.setRequestProperty("User-Agent", "Tsachi-Client");
             if (c.getResponseCode() != 200) return;
             try (InputStream in = c.getInputStream(); Scanner sc = new Scanner(in, StandardCharsets.UTF_8.name())) {
                 String body = sc.useDelimiter("\\A").hasNext() ? sc.next() : "";
