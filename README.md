@@ -1,24 +1,39 @@
 <div align="center">
 
-# Nova Client
+# TSÁCHI Client
 
-**Cliente ligero para Minecraft (Fabric) hecho por el equipo de Nova PX.**<br />
+**Cliente Fabric, HUD y módulos para Minecraft; proyecto en migración a TSÁCHI.**<br />
 Menú dentro del juego y módulos de HUD, para **36 versiones** de Minecraft: la 1.15.2 y de la 1.16.5 a la 26.3.
 
-[![Compilación](https://img.shields.io/github/actions/workflow/status/javierroman94/nova-client/build.yml?style=for-the-badge&labelColor=0e1220&label=build)](https://github.com/javierroman94/nova-client/actions)
-[![Última versión](https://img.shields.io/github/v/release/javierroman94/nova-client?style=for-the-badge&color=f2b84b&labelColor=0e1220&label=versi%C3%B3n)](https://github.com/javierroman94/nova-client/releases/latest)
+[![Compilación](https://img.shields.io/github/actions/workflow/status/javierroman94/Tsachi-Client/build.yml?style=for-the-badge&labelColor=0e1220&label=build)](https://github.com/javierroman94/Tsachi-Client/actions)
+[![Última versión](https://img.shields.io/github/v/release/javierroman94/Tsachi-Client?style=for-the-badge&color=f2b84b&labelColor=0e1220&label=versi%C3%B3n)](https://github.com/javierroman94/Tsachi-Client/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-5fd38d?style=for-the-badge&labelColor=0e1220)](LICENSE)
 ![Fabric](https://img.shields.io/badge/Fabric-1.15.2%20%E2%86%92%2026.3-4cc9f0?style=for-the-badge&labelColor=0e1220)
 
-### [⬇️ Descargar la última versión](https://github.com/javierroman94/nova-client/releases/latest)
+### [Consultar las versiones históricas](https://github.com/javierroman94/Tsachi-Client/releases/latest)
 
-Pensado para usarse con el **[Nova PX Event Launcher](https://github.com/javierroman94/Nova-PX-Event-Launcher)**.
+Integración futura con **[TSÁCHI Launcher](https://github.com/javierroman94/Tsachi-Launcher)**. No se ha publicado todavía una versión reidentificada.
 
 </div>
 
 ---
 
-## ✨ Qué incluye
+## Ecosistema TSÁCHI
+
+Proyecto independiente de Javier Román, Ecuador. No es una actualización oficial de NOVA PX.
+
+| Repositorio | Función | Estado |
+|---|---|---|
+| [TSÁCHI Launcher](https://github.com/javierroman94/Tsachi-Launcher) | Launcher, núcleo Rust, perfiles y mods | Desarrollo |
+| [TSÁCHI Client](https://github.com/javierroman94/Tsachi-Client) | Cliente Fabric, HUD y módulos | Base heredada; migración |
+| [TSÁCHI Server](https://github.com/javierroman94/Tsachi-Server) | Administración local de motores, métricas y respaldos | Alpha experimental |
+| [TSÁCHI Deploy](https://github.com/javierroman94/Tsachi-Deploy) | Instalación, integridad y rollback de binarios | Alpha experimental |
+
+TSÁCHI Core API, Bridge, servicios independientes y red multijugador son objetivos de desarrollo, no servicios de producción confirmados. Horizon es un motor externo cuya compatibilidad completa aún debe validarse. Las versiones publicadas anteriormente mantienen su nombre e historial. Consulta [la política de migración](docs/IDENTITY-MIGRATION.md).
+
+## Funciones de la base heredada
+
+La sección siguiente describe la compilación histórica Nova Client, no una versión TSÁCHI validada. Los nombres de interfaz, rutas, funciones de eventos y arte mencionados son históricos y requieren migración o desactivación antes de distribuir una compilación independiente.
 
 Abre el menú con **Shift derecho** y activa o desactiva cada módulo. Tu elección se guarda en `config/nova-client.json`.
 
@@ -63,7 +78,7 @@ El HUD se oculta solo con F1 y con el menú de depuración (F3).
 
 Un texture pack propio para que los menús combinen con el cliente: **azul noche con acento cian**, botones con brillo al pasar el ratón, hotbar con selector luminoso, mira cian, inventario y cofres en panel claro (el texto sigue leyéndose) y fondo de menús con estrellas.
 
-- **Un solo archivo para todas las versiones:** `Nova-Pack.zip` (en cada [release](https://github.com/javierroman94/nova-client/releases/latest)). Funciona de la 1.15.2 a la 26.x.
+- **Un solo archivo para todas las versiones:** `Nova-Pack.zip` (en cada [release](https://github.com/javierroman94/Tsachi-Client/releases/latest)). Funciona de la 1.15.2 a la 26.x.
 - **Instalación:** ponlo en la carpeta `resourcepacks` y actívalo en *Opciones → Paquetes de recursos*. Si el juego avisa «hecho para otra versión», se puede usar igual.
 - Cambia: botones, hotbar, barra de XP arcoíris, mira, inventario, cofres y fondos de menú (con animaciones RGB desde la 1.20.2), **todos los ores con marco brillante** y los **ítems de minerales y comida** con dibujo sombreado.
 - Se genera con `python3 tools/gen_pack.py` (necesita Pillow); los dibujos son propios, no copian los de Minecraft.
@@ -71,12 +86,12 @@ Un texture pack propio para que los menús combinen con el cliente: **azul noche
 ## 📥 Instalación
 
 1. Instala [Fabric Loader](https://fabricmc.net/use/) y el [Fabric API](https://modrinth.com/mod/fabric-api) de tu versión (en 26.x hace falta Java 25).
-2. Descarga de [Releases](https://github.com/javierroman94/nova-client/releases/latest) el `.jar` que coincide con tu versión de Minecraft.
+2. Descarga de [Releases](https://github.com/javierroman94/Tsachi-Client/releases/latest) el `.jar` que coincide con tu versión de Minecraft.
 3. Ponlo en la carpeta `mods` de tu perfil.
 
 **Modpack de Modrinth:** cada release incluye un `Nova-Client-<versión>.mrpack` (Nova Client, Fabric API y los mods de optimización). Se abre con la app de Modrinth, Prism Launcher o ATLauncher y lo instala todo de una vez.
 
-Si usas el Nova PX Event Launcher, crea un perfil **Nova** y el launcher instala el Nova Client por ti.
+La instalación automática con TSÁCHI Launcher está pendiente; las instrucciones anteriores se refieren a los artefactos históricos.
 
 ## 🎮 Versiones compatibles
 
@@ -155,4 +170,4 @@ El código es común; lo que cambia entre versiones de Minecraft vive en clases 
 
 ## 📄 Licencia
 
-[MIT](LICENSE). Nova Client no está afiliado a Mojang Studios ni a Microsoft.
+[MIT](LICENSE), con copyright original conservado. TSÁCHI Client no está afiliado a Mojang Studios ni a Microsoft.
