@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Minecraft ${{ matrix.mc }}
@@ -17,6 +20,8 @@ jobs:
     needs: versiones
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
@@ -39,6 +44,7 @@ jobs:
         with:
           name: nova-client-${{ matrix.mc }}
           path: build/libs/nova-client-*+mc${{ matrix.mc }}.jar
+          if-no-files-found: error
 
   versiones:
     runs-on: ubuntu-latest
@@ -46,6 +52,8 @@ jobs:
       matriz: ${{ steps.m.outputs.matriz }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - id: m
         run: echo "matriz=$(jq -c . versions.json)" >> "$GITHUB_OUTPUT"
 
@@ -62,6 +70,8 @@ jobs:
         working-directory: mj26
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v4
@@ -80,6 +90,7 @@ jobs:
         with:
           name: nova-client-${{ matrix.mc }}
           path: mj26/build/libs/nova-client-*+mc${{ matrix.mc }}.jar
+          if-no-files-found: error
 
   # Versiones anteriores a 1.14 (hoy 1.7.10, 1.8.9 y 1.12.2) con Legacy Fabric: proyecto aparte en legacy/.
   buildlegacy:
@@ -98,6 +109,8 @@ jobs:
         working-directory: legacy
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
@@ -117,6 +130,7 @@ jobs:
         with:
           name: nova-client-${{ matrix.mc }}
           path: legacy/build/libs/nova-client-*+mc${{ matrix.mc }}.jar
+          if-no-files-found: error
 
   versiones26:
     runs-on: ubuntu-latest
@@ -124,55 +138,38 @@ jobs:
       matriz: ${{ steps.m.outputs.matriz }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - id: m
         run: echo "matriz=$(jq -c . mj26/versions.json)" >> "$GITHUB_OUTPUT"
 
-  # Publica los .jar en una release cuando llega una etiqueta vX.Y.Z, o cuando se sube a main
-  # un mod_version nuevo en gradle.properties (la etiqueta se crea sola si no existe).
-  publicar:
-    if: github.event_name == 'push'
-    needs: [build, build26, buildlegacy]
+  catalog-tests:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      # Modrinth (opcional): secreto MODRINTH_TOKEN y variable MODRINTH_PROJECT_ID en Settings → Secrets and variables → Actions.
-      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - id: v
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then tag="$GITHUB_REF_NAME"
-          else tag="v$(grep '^mod_version=' gradle.properties | cut -d= -f2)"; fi
-          if [ "$GITHUB_REF_TYPE" != "tag" ] && gh release view "$tag" >/dev/null 2>&1; then
-            echo "La versión $tag ya está publicada."; echo "tag=" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.v.outputs.tag != ''
-        uses: actions/download-artifact@v4
-        with: { path: jars, pattern: nova-client-*, merge-multiple: true }
-      - name: Generar el texture pack Nova
-        if: steps.v.outputs.tag != ''
-        run: |
-          pip install --quiet pillow
-          python3 tools/gen_pack.py
-      - name: Generar los modpacks .mrpack
-        if: steps.v.outputs.tag != ''
-        run: python3 tools/build_mrpack.py jars "${{ steps.v.outputs.tag }}" dist/mrpack
-      - if: steps.v.outputs.tag != ''
-        uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.v.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          files: |
-            jars/*.jar
-            dist/Nova-Pack.zip
-            dist/mrpack/*.mrpack
-          generate_release_notes: true
-      - name: Publicar en Modrinth
-        if: steps.v.outputs.tag != '' && env.MODRINTH_TOKEN != '' && env.MODRINTH_PROJECT_ID != ''
-        run: python3 tools/modrinth_publish.py jars "${{ steps.v.outputs.tag }}"
+          persist-credentials: false
+      - name: Test preview catalog
+        run: python3 -m unittest discover -s tools -p test_client_catalog.py -v
+
+  # Preview only. Do not publish historical Nova artifacts or contact Modrinth
+  # while TSÁCHI identity, independent signing, and runtime validation are pending.
+  catalog:
+    needs: [build, build26, buildlegacy, catalog-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: jars
+          pattern: nova-client-*
+          merge-multiple: true
+      - name: Verify complete preview JAR inventory
+        run: python3 tools/client_catalog.py jars dist/client-catalog.json --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsachi-client-preview-catalog
+          path: dist/client-catalog.json
+          if-no-files-found: error
