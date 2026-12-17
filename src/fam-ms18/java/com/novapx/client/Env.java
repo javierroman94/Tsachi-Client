@@ -7,7 +7,7 @@ import org.apache.logging.log4j.Logger;
 
 /** Cosas pequeñas que cambian entre versiones (familia «ms18»). */
 public final class Env {
-    private static final Logger LOG = LogManager.getLogger("Nova Client");
+    private static final Logger LOG = LogManager.getLogger("TSÁCHI Client");
     private Env() {}
     public static void info(String m) { LOG.info(m); }
     public static void warn(String m) { LOG.warn(m); }

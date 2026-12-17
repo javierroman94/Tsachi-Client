@@ -167,7 +167,7 @@ public final class MenuPainter {
 
         // Barra superior con la identidad NOVA PX.
         mark(g, p.x + 10, p.y + 8, 1, (float) Math.sin(time() * 2.2) * 0.5f + 0.5f);
-        String brand = "§lNOVA PX";
+        String brand = "§lTSÁCHI";
         g.text(brand, p.x + 24, p.y + 9, WHITE);
         int pillX = p.x + 24 + g.width(brand) + 6;
         round(g, pillX, p.y + 7, pillX + g.width("MODS") + 8, p.y + 19, alpha(BLUE, 0.28f));

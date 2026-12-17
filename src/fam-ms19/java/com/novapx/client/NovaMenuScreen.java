@@ -24,7 +24,7 @@ public class NovaMenuScreen extends Screen {
     private static Screen returnTo;
 
     public NovaMenuScreen(ModuleManager modules) {
-        super(Text.literal("Nova Client"));
+        super(Text.literal("TSÁCHI Client"));
         this.modules = modules;
         this.version = FabricLoader.getInstance().getModContainer(NovaClient.ID)
                 .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("").split("\\+")[0];

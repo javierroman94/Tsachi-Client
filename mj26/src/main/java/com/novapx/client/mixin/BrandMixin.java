@@ -11,6 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BrandMixin {
     @Inject(method = "getClientModName", at = @At("RETURN"), cancellable = true, remap = false)
     private static void nova$brand(CallbackInfoReturnable<String> cir) {
-        cir.setReturnValue("nova");
+        cir.setReturnValue("tsachi");
     }
 }

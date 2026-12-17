@@ -8,7 +8,7 @@ import org.apache.logging.log4j.Logger;
 /** Nova Client para Minecraft 1.8.9 (Legacy Fabric). */
 public class NovaClient implements ClientModInitializer {
     public static final String ID = "nova_client";
-    public static final Logger LOG = LogManager.getLogger("Nova Client");
+    public static final Logger LOG = LogManager.getLogger("TSÁCHI Client");
     public static ModuleManager modules;
     private static boolean menuWasDown;
 
@@ -16,7 +16,7 @@ public class NovaClient implements ClientModInitializer {
     public void onInitializeClient() {
         modules = new ModuleManager();
         Config.load(modules);
-        LOG.info("[Nova] Nova Client cargado en 1.8.9 con {} módulos.", modules.all().size());
+        LOG.info("[TSACHI] TSÁCHI Client cargado en 1.8.9 con {} módulos.", modules.all().size());
     }
 
     /** Lo llama el mixin de MinecraftClient en cada tick. */

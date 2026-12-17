@@ -34,6 +34,6 @@ public class NovaClient implements ClientModInitializer {
             if (client.player != null) modules.draw(client, new Gfx());
         });
         Env.initTitle();
-        Env.info("Nova Client cargado con " + modules.all().size() + " módulos.");
+        Env.info("TSÁCHI Client cargado con " + modules.all().size() + " módulos.");
     }
 }

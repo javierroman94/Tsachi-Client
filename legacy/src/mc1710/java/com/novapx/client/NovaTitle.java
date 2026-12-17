@@ -20,7 +20,7 @@ public final class NovaTitle {
 
     static void fallback(MinecraftClient c, Throwable t) {
         failed = true;
-        NovaClient.LOG.warn("La pantalla de inicio de Nova falló y se usa la de Minecraft: " + t);
+        NovaClient.LOG.warn("La pantalla de inicio de TSÁCHI falló y se usa la de Minecraft: " + t);
         showVanilla(c);
     }
 

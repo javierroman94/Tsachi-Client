@@ -138,7 +138,7 @@ public final class Optimizer {
                 checked = true;
                 busy = false;
             }
-        }, "Nova Client optimizer check");
+        }, "TSÁCHI Client optimizer check");
         t.setDaemon(true);
         t.start();
     }
@@ -150,7 +150,7 @@ public final class Optimizer {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(6000);
         c.setReadTimeout(8000);
-        c.setRequestProperty("User-Agent", "Nova-Client");
+        c.setRequestProperty("User-Agent", "Tsachi-Client");
         if (c.getResponseCode() != 200) throw new java.io.IOException("HTTP " + c.getResponseCode());
         try (InputStream in = c.getInputStream()) {
             return new String(readAll(in, 2L * 1024 * 1024), StandardCharsets.UTF_8);
@@ -232,7 +232,7 @@ public final class Optimizer {
             } finally {
                 busy = false;
             }
-        }, "Nova Client optimizer install");
+        }, "TSÁCHI Client optimizer install");
         t.setDaemon(true);
         t.start();
     }
@@ -241,7 +241,7 @@ public final class Optimizer {
         HttpURLConnection c = (HttpURLConnection) new URL(it.url).openConnection();
         c.setConnectTimeout(8000);
         c.setReadTimeout(20000);
-        c.setRequestProperty("User-Agent", "Nova-Client");
+        c.setRequestProperty("User-Agent", "Tsachi-Client");
         if (c.getResponseCode() != 200) throw new java.io.IOException("HTTP " + c.getResponseCode());
         byte[] bytes;
         try (InputStream in = c.getInputStream()) { bytes = readAll(in, MAX_BYTES); }

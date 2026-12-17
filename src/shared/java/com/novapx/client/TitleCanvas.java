@@ -77,15 +77,15 @@ public final class TitleCanvas implements Canvas {
         List<Notice> out = new ArrayList<>();
         EventFeed.Event ev = EventFeed.get();
         if (ev != null && ev.status.equals("active"))
-            out.add(new Notice(I_STAR, "En directo: " + ev.name, "Entra desde Nova PX Event Launcher", 0xFFFF5C6C));
+            out.add(new Notice(I_STAR, "En directo: " + ev.name, "Entra desde TSÁCHI Event Launcher", 0xFFFF5C6C));
         else if (ev != null && ev.status.equals("soon"))
             out.add(new Notice(I_CLOCK, "Pr\u00f3ximo evento: " + ev.name,
                     (ev.startsAt > 0 ? "Empieza " + EventFeed.countdown(ev.startsAt) + " \u00b7 " : "") + "desde el launcher", CYAN));
         String update = UpdateCheck.newerThan(version);
-        if (update != null) out.add(new Notice(I_STAR, "Nova Client v" + update + " disponible", UpdateCheck.RELEASES, 0xFFFFB547));
+        if (update != null) out.add(new Notice(I_STAR, "TSÁCHI Client v" + update + " disponible", UpdateCheck.RELEASES, 0xFFFFB547));
         int on = 0;
         for (Module m : modules.all()) if (m.isEnabled()) on++;
-        out.add(new Notice(I_STAR, "Nova Client v" + version, on + " de " + modules.all().size() + " mods activos", CYAN));
+        out.add(new Notice(I_STAR, "TSÁCHI Client v" + version, on + " de " + modules.all().size() + " mods activos", CYAN));
         boolean enabled = false;
         for (String p : Nav.resourcePacks()) if (p.contains("Nova-Pack")) enabled = true;
         boolean installed = false;
@@ -177,7 +177,7 @@ public final class TitleCanvas implements Canvas {
         g.fill(0, TOP - 1, w, TOP, LINE);
         accentLine(g, 0, TOP - 1, Math.round(w * intro), 0.7f);
         mark(g, 8, 3, 2, (float) Math.sin(t * 2.2) * 0.5f + 0.5f);
-        g.text("§lNOVA PX", 32, 4, WHITE);
+        g.text("§lTSÁCHI", 32, 4, WHITE);
         g.text("v" + version, 32, 14, MUTED);
 
         navButton(g, navHome, I_HOME, "home", true, mx, my);
