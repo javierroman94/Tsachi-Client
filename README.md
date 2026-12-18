@@ -14,6 +14,8 @@ Menú dentro del juego y módulos de HUD, para **36 versiones** de Minecraft: la
 
 Integración futura con **[TSÁCHI Launcher](https://github.com/javierroman94/Tsachi-Launcher)**. No se ha publicado todavía una versión reidentificada.
 
+La CI de TSÁCHI produce artefactos de prueba (accesibles según los permisos del repositorio) y un catálogo de previsualización `tsachi-client-preview-catalog` con versión de Minecraft, Java, familia Fabric, nombre exacto del JAR, tamaño y SHA-256 de cada compilación. La matriz actual contiene 39 objetivos (incluidos tres Legacy experimentales). La publicación automática de releases y Modrinth heredada está deshabilitada durante la migración. El canal interno describe su estado de desarrollo, no un control de acceso. El catálogo no está firmado, no es un canal de instalación y no certifica el arranque del juego; la integración pública requiere identidad y firma propias, licencias revisadas y pruebas reales.
+
 </div>
 
 ---
